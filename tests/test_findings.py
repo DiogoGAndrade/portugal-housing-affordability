@@ -43,10 +43,23 @@ def test_replace_block_is_idempotent():
 
 
 def test_readme_has_findings_markers_and_no_bpstat_results():
-    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    text = (ROOT / "README.pt.md").read_text(encoding="utf-8")
     assert findings.START in text and findings.END in text
     block = text[text.index(findings.START):text.index(findings.END)]
     assert block.strip() != findings.START and "12710738" not in text and "I5" not in block
+
+
+def test_english_readme_figures_match_the_committed_summary():
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    n3 = pd.read_csv(ROOT / "reports" / "nuts3_summary.csv")
+    price, rent = n3["i6_price_vs_income_real_2024"], n3["i6_rent_vs_income_real_2024"]
+    i2 = n3.set_index("nuts3")["i2_years_80m2_2024"]
+    change = n3["i2_years_80m2_2024"] - n3["i2_years_80m2_2020"]
+    assert f"**{(price > 0).sum()} of {len(n3)} sub-regions**" in text
+    assert f"{(rent > 0).sum()} of {len(n3)} for new-lease rents" in text
+    assert f"{i2.min():.1f} years of median declared income in {i2.idxmin()}" in text
+    assert f"{i2.max():.1f} in {i2.idxmax()}" in text
+    assert f"rose in {(change > 0).sum()} sub-regions and fell in {(change < 0).sum()}" in text
 
 
 @pytest.mark.skipif(not (config.PROCESSED / "panel_nuts3.parquet").exists(), reason="processed panels not built")

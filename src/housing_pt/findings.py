@@ -1,8 +1,11 @@
-"""Generate the README 'main results' block from the processed panels, so published numbers cannot drift
+"""Generate the 'main results' block of README.pt.md from the processed panels, so published numbers cannot drift
 from the data. Descriptive statements only: no causal language, no rankings (only the two extremes).
 
-Run:  python -m housing_pt.findings            # writes reports/findings.md and refreshes README block
-      python -m housing_pt.findings --check    # fails if the README block is stale
+Run:  python -m housing_pt.findings            # writes reports/findings.md and refreshes the README.pt.md block
+      python -m housing_pt.findings --check    # fails if that block is stale
+
+The English README.md quotes a few of these figures by hand; tests/test_findings.py checks them
+against reports/nuts3_summary.csv.
 """
 from __future__ import annotations
 
@@ -92,14 +95,14 @@ def generate() -> str:
 
 def main(check: bool = False) -> int:
     block = generate()
-    readme_path = config.ROOT / "README.md"
+    readme_path = config.ROOT / "README.pt.md"
     readme = readme_path.read_text(encoding="utf-8")
     new = replace_block(readme, block)
     if check:
         if new.replace("\r\n", "\n") != readme.replace("\r\n", "\n"):
-            print("README findings block is stale: run python -m housing_pt.findings")
+            print("README.pt.md findings block is stale: run python -m housing_pt.findings")
             return 1
-        print("README findings block is current")
+        print("README.pt.md findings block is current")
         return 0
     (config.REPORTS / "findings.md").write_text(block + "\n", encoding="utf-8")
     readme_path.write_text(new, encoding="utf-8")

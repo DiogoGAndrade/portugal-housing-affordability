@@ -1,4 +1,4 @@
-# Fase 3 — resultados descritivos (preliminares)
+# Fase 3 — resultados descritivos
 
 Gerado a 2026-11-22 a partir de dados INE (CC BY 4.0) e CAOP 2025 (DGT, CC BY 4.0). **Descritivo apenas**: sem inferência, sem índice composto, sem ranking formal. Tabelas: [`reports/nuts3_summary.csv`](../reports/nuts3_summary.csv). Figuras: `reports/figures/`. Reproduzir: `python -m housing_pt.build` e `python -m housing_pt.analysis`.
 

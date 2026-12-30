@@ -2,7 +2,7 @@
 
 *[English version](README.md)*
 
-> Estado: **versão preliminar.** Análise descritiva com dados oficiais; sem índice composto, sem rankings, sem afirmações causais.
+> Estado: **versão funcional de portefólio.** Análise descritiva e exploratória com dados oficiais. Não é um índice oficial nem um estudo causal, e não produz rankings.
 
 **Dashboard online:** <https://portugal-housing-affordability.pages.dev>
 
@@ -90,6 +90,8 @@ python -m venv .venv
 |---|---|---|---|
 | Unitários e integração **sintéticos** | fórmulas e unidades (Python e JavaScript em Node), seleção do 4.º trimestre e da categoria «Total», valores suprimidos não preenchidos, junção por `dico`, valores NUTS III oficiais ≠ médias de municípios, dashboard = pipeline, atribuições | fixtures inventadas (`tests/synth.py`), sem dados do INE | clone limpo e CI |
 | **Consistência com dados reais** | dashboard e painéis dos 308 municípios × 7 anos, cobertura temporal, junção ao CAOP, README atualizado face aos dados | painéis locais (`data/processed`) e CAOP | só localmente; ficam *ignorados* (7 testes) sem dados |
+
+Última verificação com dados reais: **30 de dezembro de 2026**. Os dados foram novamente descarregados do INE e da DGT, e os 41 testes passaram sem nenhum ignorado. As tabelas, as figuras e os valores do dashboard ficaram iguais aos publicados; só mudaram as datas de recolha.
 
 - Dados brutos e processados não estão no Git (`data/raw`, `data/processed`); os manifestos em `data/manifests/` registam a proveniência.
 

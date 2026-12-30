@@ -201,11 +201,13 @@ def _md(df: pd.DataFrame) -> str:
 
 
 def main(with_bpstat: bool = False) -> None:
+    for ind in config.SENSITIVITY_INDICATORS:  # not part of `housing_pt.build`; cached after the first run
+        ine.fetch(ind.code)
     panel = pd.read_parquet(config.PROCESSED / "panel_municipality.parquet")
     key = pd.read_parquet(config.PROCESSED / "geo_key.parquet")
     d = panel[panel["year"] == YEAR].merge(key[["geocod", "dico", "nuts2", "nuts3"]], on="geocod")
     v = variant_table()
-    out = ["# Phase 4 - exploratory results (generated, preliminary)", "",
+    out = ["# Phase 4 - exploratory results (generated)", "",
            "Descriptive/exploratory. Municipal medians carry no published sampling error; p-values are indicative.", ""]
 
     sens = sensitivity(v)

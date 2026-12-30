@@ -112,3 +112,21 @@ def test_sensitivity_area_free_and_identity():
     s = phase4.sensitivity(v)
     g = s[s["variant"].str.contains("gross")].iloc[0]
     assert g["spearman_vs_headline"] == pytest.approx(1.0) and g["median_ratio_alt_over_headline"] == pytest.approx(10000 / 12000)
+
+
+def test_phase4_downloads_the_sensitivity_indicators(monkeypatch):
+    """`build` does not fetch them, so a clean clone needs phase4 to do it."""
+    from housing_pt import config, phase4
+    fetched = []
+
+    class Stop(Exception):
+        pass
+
+    def stop(*args, **kwargs):
+        raise Stop
+
+    monkeypatch.setattr(phase4.ine, "fetch", lambda code: fetched.append(code))
+    monkeypatch.setattr(phase4.pd, "read_parquet", stop)
+    with pytest.raises(Stop):
+        phase4.main()
+    assert fetched == [i.code for i in config.SENSITIVITY_INDICATORS]

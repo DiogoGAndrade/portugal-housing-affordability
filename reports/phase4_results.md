@@ -1,4 +1,4 @@
-# Phase 4 - exploratory results (generated, preliminary)
+# Phase 4 - exploratory results (generated)
 
 Descriptive/exploratory. Municipal medians carry no published sampling error; p-values are indicative.
 

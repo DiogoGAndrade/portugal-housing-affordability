@@ -1,4 +1,4 @@
-# Fase 4 — análise exploratória (preliminar)
+# Fase 4 — análise exploratória
 
 Gerado a 2026-11-22. Dados INE (CC BY 4.0), BPstat (licença **não verificada**), CAOP 2025 (DGT, CC BY 4.0). Resultados completos: [`reports/phase4_results.md`](../reports/phase4_results.md). Reproduzir: `python -m housing_pt.phase4`. Semente fixa (`20261122`).
 

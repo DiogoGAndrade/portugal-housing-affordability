@@ -14,7 +14,7 @@
 | **Solution** | A reproducible Python pipeline over official statistics, with recorded provenance, and a static dashboard for 308 municipalities and 26 NUTS III sub-regions. |
 | **Result** | Between 2019 and 2024, median prices grew faster than median declared income in **21 of 26 sub-regions**. |
 | **Data** | Real official data from INE (Statistics Portugal) and DGT. The automated tests use invented fixtures. |
-| **Limits** | Descriptive only: no causal claims, no composite index and no ranking. |
+| **Status** | Working portfolio version. Descriptive and exploratory analysis: not an official index, not a causal study, and no ranking. |
 
 ![Dashboard, sub-region view: price growth against income growth, 2019 to 2024. Red means prices grew faster, blue means income did.](docs/img/dashboard-nuts3-price-vs-income.png)
 
@@ -80,6 +80,8 @@ To rebuild from the official sources:
 | Formulas, units, joins, dashboard logic, attributions | invented fixtures | yes |
 | Figures in this README against [`reports/nuts3_summary.csv`](reports/nuts3_summary.csv) | committed summary | yes |
 | Panels and dashboard against the real data | local panels | no, skipped without them |
+
+Last full check with real data: **30 December 2026**. The data was downloaded again from INE and DGT and all 41 tests passed, none skipped. Tables, figures and dashboard values matched the published ones; only the retrieval dates changed.
 
 ## Repository
 
